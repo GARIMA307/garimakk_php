@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PHP Programs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f2f0e6;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #1a1a1a;
+      color: #f2f0e6;
+      padding: 10px 10px;
+      font-size: 24px;
+      font-weight: bold;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header nav {
+      display: flex;
+      gap: 30px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    header nav a {
+      text-decoration: none;
+      color: #f2f0e6;
+      padding: 10px;
+      transition: background-color 0.3s;
+    }
+    header nav a:hover {
+      background-color: #d49f6b;
+      color: #1a1a1a;
+    }
+    .sidebar-wrapper {
+      position: relative;
+      top: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-top: 2px solid #d49f6b;
+    }
+    .sidebar {
+      background-color: #1a1a1a;
+      color: #f2f0e6;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: #f2f0e6;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background-color 0.3s, transform 0.2s;
+      cursor: pointer;
+    }
+    .sidebar a:hover {
+      background-color: #d49f6b;
+      color: #1a1a1a;
+      transform: translateY(-5px);
+    }
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      margin-top: 150px;
+      background-color: #ffffff;
+      min-height: 70vh;
+      position: relative;
+    }
+    h2 {
+      color: #000000;
+      display: inline-block;
+      margin-right: 20px;
+    }
+    pre, .output {
+      background-color: #f2f0e6;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      font-size: 16px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin-top: 15px;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+    footer {
+      background-color: #1a1a1a;
+      color: #f2f0e6;
+      padding: 20px;
+      text-align: center;
+      width: 100%;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    ul li {
+      margin: 5px 0;
+    }
+    ul li a {
+      color: #8b4513; /* darker link color */
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    ul li a:hover {
+      color: #5a2e0b; /* darker hover effect */
+      text-decoration: underline;
+    }
+    #back-btn {
+      background-color: #d49f6b;
+      color: #1a1a1a;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-left: 10px;
+    }
+    #back-btn:hover {
+      background-color: #c18653;
+    }
+    .heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 20px;
+    }
+    .code-label, .output-label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">PHP-Hypertext Preprocessor</div>
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="program.html">PROGRAMS</a>
+  
+  </nav>
+</header>
+
+<div class="sidebar-wrapper">
+  <div class="sidebar">
+    <a href="#" id="basic-btn">Basic Arithmetic</a>
+    <a href="#" id="loop-btn">Loops & Patterns</a>
+    <a href="#" id="function-btn">Functions & Recursion</a>
+    <a href="#" id="string-btn">String Handling</a>
+    
+  </div>
+  <div class="sidebar">
+    <a href="#" id="array-btn">Arrays</a>
+    <a href="#" id="form-btn">Forms & Input</a>
+    <a href="#" id="file-btn">File Handling</a>
+      </div>
+</div>
+
+<div class="main-content" id="content-area">
+  <h1>PHP Reference Guide</h1>
+  <p>
+    This section is your complete guide to PHP concepts and programs.
+    Explore the fundamental building blocks of PHP — from syntax and loops to
+    functions, strings, and file handling.
+  </p>
+</div>
+
+<footer>
+  <p>Created by Garima | BCA 5th Sem | Roll No: 4035/23</p>
+</footer>
+
+<script>
+const contentArea = document.getElementById("content-area");
+
+// Program Data
+
+//----BASIC PROGRAMS
+
+const basicPrograms = {
+  "1. Subtract two numbers": {
+    code: `&lt;?php
+$a = 15;
+$b = 7;
+$diff = $a - $b;
+echo "Difference = $diff";
+?&gt;`,
+    output: `Difference = 8`
+  },
+
+
+  "2.Find the Area of a Rectangle": { code: `
+&lt;?php
+$length = 10;
+$width = 5;
+$area = $length * $width;
+echo "Area of Rectangle = $area";?&gt;
+
+`, output: ` Area of Rectangle = 50
+  ` },
+
+
+ "3.Compute Simple Interest": { code: `&lt;?php
+$principal = 1000;
+$rate = 5;
+$time = 2;
+$si = ($principal * $rate * $time) / 100;
+echo "Simple Interest = $si";
+?&gt;
+`,
+ output: ` Simple Interest = 100
+  ` },
+
+  "4.Convert Temperature (Celsius to Fahrenheit)": { code: `
+&lt;?php
+$celsius = 30;
+$fahrenheit = ($celsius * 9/5) + 32;
+echo "$celsius °C = $fahrenheit °F";
+?&gt;
+`, output: `30 °C = 86 °F
+  ` },
+
+
+
+  "5. Convert Days into Years": { code: `
+&lt;?php
+$days = 730;
+$years = $days / 365;
+echo "$days days = $years years";
+?&gt;
+`, output: `730 days = 2 years
+` },
+
+  "6. Swap Two Numbers Without Using Third Variable": { code: `
+&lt;?php
+$a = 5;
+$b = 10;
+
+$a = $a + $b; // 15
+$b = $a - $b; // 5
+$a = $a - $b; // 10
+
+echo "After swapping: a = $a, b = $b";
+?&gt;
+`, output: `After swapping: a = 10, b = 5
+` },
+
+  "7.Check Whether a Number is Even or Odd": { code: `
+&lt;?php
+$num = 7;
+
+if ($num % 2 == 0)
+    echo "$num is Even";
+else
+    echo "$num is Odd";
+?&gt;
+`, output: `7 is Odd
+` },
+ "8. Find the Biggest of Three Numbers": { code: `
+&lt;?php
+$a = 10;
+$b = 25;
+$c = 15;
+
+if ($a > $b && $a > $c)
+    echo "$a is the biggest number";
+elseif ($b > $c)
+    echo "$b is the biggest number";
+else
+    echo "$c is the biggest number";
+?&gt;
+`, output: `25 is the biggest number
+` },
+ "9. Find the Smallest of Three Numbers": { code: `
+&lt;?php
+$a = 10;
+$b = 25;
+$c = 5;
+
+if ($a < $b && $a < $c)
+    echo "$a is the smallest number";
+elseif ($b < $c)
+    echo "$b is the smallest number";
+else
+    echo "$c is the smallest number";
+?&gt;
+`, output: `5 is the smallest number
+` },
+ "10. Show the Sum of Digits of a Number": { code: `
+&lt;?php
+$num = 12345;
+$sum = 0;
+$temp = $num;
+
+while ($temp > 0) {
+    $digit = $temp % 10;
+    $sum += $digit;
+    $temp = (int)($temp / 10);
+}
+
+echo "Sum of digits of $num = $sum";
+?&gt;
+`, output: `Sum of digits of 12345 = 15
+` },
+
+};
+
+
+
+
+
+//-----LOOPS AND PATTERNS
+
+const loopPrograms = {
+  "1. List the first 15 prime numbers": { code: `&lt;?php
+$count = 0;
+$num = 2;
+while ($count < 15) {
+    $isPrime = true;
+    for ($i = 2; $i <= sqrt($num); $i++) {
+        if ($num % $i == 0) {
+            $isPrime = false;
+            break;
+        }
+    }
+    if ($isPrime) {
+        echo $num . " ";
+        $count++;
+    }
+    $num++;
+}
+?>
+`, output: `2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+` },
+ "2. Print the table of a given number": { code: `&lt;?php
+$num = 7;
+for ($i = 1; $i <= 10; $i++) {
+    echo "$num x $i = " . ($num * $i) . "<br>";
+}
+?&gt
+`, output: `7 x 1 = 7  
+7 x 2 = 14  
+...  
+7 x 10 = 70
+` },
+"3.Generate ten random numbers between 10 and 100 ": { code: `
+&lt;?php
+for ($i = 0; $i < 10; $i++) {
+    echo rand(10, 100) . " ";
+}
+?&gt
+`, output: `45 78 12 99 64 23 81 10 53 76
+` },
+"4. Print factorial of a given number": { code: `&lt;?php
+$num = 5;
+$fact = 1;
+for ($i = 1; $i <= $num; $i++) {
+    $fact *= $i;
+}
+echo "Factorial of $num is $fact";
+?&gt
+`, output: `Factorial of 5 is 120
+` },
+"5. Print the first 12 numbers of a Fibonacci series": { code: `&lt;?php
+$n1 = 0;
+$n2 = 1;
+echo "$n1 $n2 ";
+for ($i = 3; $i <= 12; $i++) {
+    $n3 = $n1 + $n2;
+    echo "$n3 ";
+    $n1 = $n2;
+    $n2 = $n3;
+}
+?&gt
+`, output: `0 1 1 2 3 5 8 13 21 34 55 89
+` },
+"6.Check whether a given number is Armstrong or not": { code: `&lt;?php
+$num = 153;
+$sum = 0;
+$temp = $num;
+$digits = strlen((string)$num);
+
+while ($temp > 0) {
+    $digit = $temp % 10;
+    $sum += pow($digit, $digits);
+    $temp = (int)($temp / 10);
+}
+
+if ($sum == $num)
+    echo "$num is an Armstrong number";
+else
+    echo "$num is not an Armstrong number";
+?&gt
+`, output: `153 is an Armstrong number
+` },
+"7. Alphabet triangle (C, CC, CCC)": { code: `&lt;?php
+$char = 'C';
+for ($i = 1; $i <= 3; $i++) {
+    echo str_repeat($char, $i) . "<br>";
+}
+?&gt
+`, output: `C  
+CC  
+CCC
+` },
+"8.Number triangle (1, 12, 123...)": { code: `&lt;?php
+for ($i = 1; $i <= 5; $i++) {
+    for ($j = 1; $j <= $i; $j++) {
+        echo $j;
+    }
+    echo "<br>";
+}
+?&gt
+`, output: `1  
+12  
+123  
+1234  
+12345
+` },
+"9. Number triangle (1, 11, 111...)": { code: `&lt;?php
+for ($i = 1; $i <= 5; $i++) {
+    echo str_repeat("1", $i) . "<br>";
+}
+?&gt
+`, output: `Enter array size: 7
+Number of elements in the array: 7` },
+"10. Reverse triangle (54321, 4321, 321...)": { code: `&lt;?php
+for ($i = 5; $i >= 1; $i--) {
+    for ($j = $i; $j >= 1; $j--) {
+        echo $j;
+    }
+    echo "<br>";
+}
+?&gt
+`, output: `54321  
+4321  
+321  
+21  
+1
+` },
+"11.Decreasing triangle (55555, 4444, 333...)": { code: `
+&lt;?php
+for ($i = 5; $i >= 1; $i--) {
+    echo str_repeat($i, $i) . "<br>";
+}
+?&gt
+`, 
+output: `55555  
+4444  
+333  
+22  
+1
+` },
+"12.Star triangle pattern": { code: `&lt;?php
+for ($i = 1; $i <= 5; $i++) {
+    echo str_repeat("*", $i) . "<br>";
+}
+?&gt
+  `, output: `*
+**
+***
+****
+*****
+` },
+
+
+};
+//------FUNCTIONS AND RECURSION
+const functionPrograms = {
+  "1. Find the cube of a number using function": { code: `&lt?php
+function cube($num) {
+    return $num * $num * $num;
+}
+echo "Cube: " . cube(4);
+?&gt
+`, output: `Cube: 64` },
+
+  "2.Find Sum and Difference of Two Numbers Using Function": { code: `&lt?php
+function sum_and_difference($a, $b) {
+    $sum = $a + $b;
+    $diff = $a - $b;
+    return array($sum, $diff);
+}
+list($sum, $diff) = sum_and_difference(10, 7);
+echo "Sum: $sum\n";
+echo "Difference: $diff";
+?&gt
+  `, output: `Sum: 17
+Difference: 3` },
+  "3. Check Whether a Number is Palindrome Using Function": { code: `&lt?php
+function is_palindrome($num) {
+    return strval($num) === strrev(strval($num));
+}
+echo is_palindrome(12321) ? "Palindrome" : "Not Palindrome";
+?&gt
+  `, output: `Palindrome
+  ` },
+  "4. Find the Sum of First 10 Natural Numbers Using Function": { code: `&lt?php
+function sum_natural($n) {
+    $sum = 0;
+    for ($i = 1; $i <= $n; $i++) {
+        $sum += $i;
+    }
+    return $sum;
+}
+echo "Sum of first 10: " . sum_natural(10);
+?&gt
+
+  `, output: `Sum of first 10: 55` },
+  "5. Print First Five Natural Numbers Using Recursive Function": { code: `&lt?php
+function print_natural($n) {
+    if ($n > 0) {
+        print_natural($n - 1);
+        echo "$n ";
+    }
+}
+print_natural(5);
+?&gt
+
+  `, output: `1 2 3 4 5` },
+  "6. Find Factorial Using Recursive Function": { code: `&lt?php
+function factorial($n) {
+    if ($n == 0 || $n == 1)
+        return 1;
+    return $n * factorial($n - 1);
+}
+echo "Factorial: " . factorial(5);
+?&gt
+
+  `, output: `Factorial: 120` },
+"7.Display First 12 Numbers of Fibonacci Series Using Recursive Function": { code: `&lt?php
+function fibonacci($n) {
+    if ($n == 0) return 0;
+    if ($n == 1) return 1;
+    return fibonacci($n - 1) + fibonacci($n - 2);
+}
+for ($i = 0; $i < 12; $i++) {
+    echo fibonacci($i) . " ";
+}
+?&gt
+
+  `, output: `0 1 1 2 3 5 8 13 21 34 55 89` },
+
+  };
+
+
+//--------STRINGS
+const stringPrograms = {
+  "1. Count Total Number of Characters in a String": { code: `
+&lt?php
+$str = "Hello World!";
+echo "Total characters: " . strlen($str);
+?&gt
+`, output: `
+
+Total characters: 12` 
+},
+  "2. Count Total Number of Characters Except Blank Spaces": { code: `
+&lt?php
+$str = "Hello World!";
+echo "Characters except spaces: " . strlen(str_replace(' ', '', $str));
+?&gt
+  `, output: `
+Characters except spaces: 11` 
+},
+  "3. Reverse a String Without Using strrev()": { code: `
+&lt?php
+$str = "Hello World!";
+$reversed = '';
+for ($i = strlen($str)-1; $i >= 0; $i--) {
+    $reversed .= $str[$i];
+}
+echo "Reversed string: " . $reversed;
+?&gt
+  `, output: `
+Reversed string: !dlroW olleH` 
+},
+  "4. Count Total Number of Vowels in a String": { code: `
+&lt?php
+$str = "Hello World!";
+$vowels = 0;
+for ($i = 0; $i < strlen($str); $i++) {
+    if (in_array(strtolower($str[$i]), ['a', 'e', 'i', 'o', 'u'])) {
+        $vowels++;
+    }
+}
+echo "Total vowels: " . $vowels;
+?&gt
+
+  `, output: `
+Total vowels: 3` 
+},
+  "5.Remove All White Spaces from a String": { code: `
+&lt?php
+$str = "Hello World!";
+echo "No spaces: " . str_replace(' ', '', $str);
+?&gt
+  `, output: `
+No spaces: HelloWorld!` 
+},
+  "6.Replace Lowercase Characters with Uppercase and Vice Versa": { code: `
+&lt?php
+$str = "Hello World!";
+$new_str = '';
+for ($i = 0; $i < strlen($str); $i++) {
+    if (ctype_lower($str[$i])) {
+        $new_str .= strtoupper($str[$i]);
+    } elseif (ctype_upper($str[$i])) {
+        $new_str .= strtolower($str[$i]);
+    } else {
+        $new_str .= $str[$i];
+    }
+}
+echo "Converted string: " . $new_str;
+?&gt
+  
+`, output: `
+Converted string: hELLO wORLD!` 
+},
+  
+  "7.Determine Whether a String is Palindrome ": { code: `
+&lt?php
+$str = "madam";
+$is_palindrome = $str === strrev($str);
+echo $is_palindrome ? "Palindrome" : "Not Palindrome";
+?&gt
+  
+`, output: `
+Palindrome` 
+},
+};
+
+
+//----------ARRAYS
+const arrayPrograms = {
+  "1. Print Each Element of an Array Using Foreach Loop": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+foreach ($arr as $element) {
+    echo $element . " ";
+}
+?&gt
+
+  `, output: `
+5 8 2 7 2 8 11` },
+  "2. Count number of elements in an array": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+echo "Number of elements: " . count($arr);
+?&gt
+
+    `, output: `
+Number of elements: 7` },
+  "3. Find maximum and minimum in an array": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+echo "Max: " . max($arr) . "\n";
+echo "Min: " . min($arr);
+?&gt
+    `, output: `
+Max: 11
+Min: 2` },
+  "4.Print array elements in reverse order": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+$reversed = array_reverse($arr);
+foreach ($reversed as $element) {
+    echo $element . " ";
+}
+?&gt
+
+    
+  `, output: `
+11 8 2 7 2 8 5
+  
+` },
+ "5. Find the sum of elements in an array": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+echo "Sum: " . array_sum($arr);
+?&gt `, output: `
+Sum: 43
+  
+` },
+
+  "6.Sort elements in ascending order": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+sort($arr);
+foreach ($arr as $element) {
+    echo $element . " ";
+}
+?&gt
+ 
+  `, output: `
+2 2 5 7 8 8 11` },
+  "7.Sort elements in descending order": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+rsort($arr);
+foreach ($arr as $element) {
+    echo $element . " ";
+}
+?&gt
+  `, output: `
+11 8 8 7 5 2 2
+` },
+  "8. Sort array using inbuilt sort() function": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+sort($arr);
+foreach ($arr as $element) {
+    echo $element . " ";
+}
+?&gt
+    `, output: `
+2 2 5 7 8 8 11
+` },
+  "9. Join array elements into a string using join() function": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+echo join("-", $arr);
+?&gt  
+  `, output: `
+5-8-2-7-2-8-11  
+` },
+  "10. Copy all elements of one array into another": { code: `
+&lt?php
+$arr1 = [5, 8, 2, 7, 2, 8, 11];
+$arr2 = $arr1;
+foreach ($arr2 as $element) {
+    echo $element . " ";
+}
+?&gt
+
+    `, output: `
+5 8 2 7 2 8 11
+  
+` },
+ "11. Print duplicate elements of an array": { code: `
+&lt?php
+$arr = [5, 8, 2, 7, 2, 8, 11];
+$duplicates = array_unique(array_diff_assoc($arr, array_unique($arr)));
+foreach ($duplicates as $element) {
+    echo $element . " ";
+}
+?&gt
+
+
+    `, output: `
+2 8
+  
+` },
+ "12. Create a Chessboard ": { code: `
+table 
+    border-collapse: collapse;
+
+td 
+    width: 50px;
+    height: 50px;
+    text-align: center;
+
+.black 
+    background-color: black;
+
+.white 
+    background-color: white;
+
+?php
+echo "table";
+for ($row = 1; $row <= 8; $row++) {
+    echo "tr";
+    for ($col = 1; $col <= 8; $col++) {
+        // Determine color
+        if (($row + $col) % 2 == 0) {
+            echo "td class='white' td";
+        } else {
+            echo "td class='black' td";
+        }
+    }
+    echo "tr";
+}
+echo "table";
+?>
+  
+    `, output: `
+The output will be 8*8 table
+  
+` },
+
+
+};
+
+
+//------FORMS AND INPUT
+const formPrograms = {
+  "1. Accept User Name and Display Using echo": { code: `
+&lt?php
+// Check if 'name' parameter is set in URL
+if (isset($_GET['name'])) {
+    $name = $_GET['name'];
+    echo "Hello, " . htmlspecialchars($name) . "!";
+} else {
+    echo "Please provide your name in the URL, e.g., ?name=John";
+}
+?&gt
+  `, output: `
+If the user enters "Amit":
+Hello, Amit!
+` },
+ "2. Add Two Numbers Entered by User (using form)": { code: `
+&lt?php
+if (isset($_POST['submit'])) {
+    $num1 = $_POST['num1'];
+    $num2 = $_POST['num2'];
+    $sum = $num1 + $num2;
+    echo "First Number: $num1 
+";
+    echo "Second Number: $num2 
+";
+    echo "Sum = $sum 
+";
+}
+?&gt `, output: `
+First Number: 5
+Second Number: 7
+Sum = 12
+  
+` },
+ "3. Find Area of Rectangle Using Form": { code: `
+&lt?php
+if (isset($_POST['submit'])) {
+    $length = $_POST['length'];
+    $width = $_POST['width'];
+    $area = $length * $width;
+
+    echo "Length = $length 
+";
+    echo "Width = $width 
+";
+    echo "Area of Rectangle = $area";
+}
+?&gt    `, output: `
+Length = 5
+Width = 3
+Area of Rectangle = 15
+` },
+
+
+
+};
+
+
+//-------FILE HANDLING
+const filePro = {
+  "1.Create a New File": { code: `
+&lt?php
+// Create a new file called "sample.txt"
+$filename = "sample.txt";
+$handle = fopen($filename, "w"); // "w" mode creates or overwrites file
+if ($handle) {
+    fclose($handle);
+    echo "File '$filename' created successfully.";
+} else {
+    echo "Unable to create file.";
+}
+?&gt
+
+  `, output: `
+File 'sample.txt' created successfully.
+` },
+  "2.Write and Read the Content Into/From a File": { code: `
+&lt?php
+// Write to the file
+$filename = "sample.txt";
+$content = "This is a test content line.";
+$handle = fopen($filename, "w");
+if ($handle) {
+    fwrite($handle, $content);
+    fclose($handle);
+    echo "Content written successfully.<br>";
+} else {
+    echo "Unable to open the file for writing.<br>";
+}
+
+// Read from the file
+$handle = fopen($filename, "r");
+if ($handle) {
+    $read_content = fread($handle, filesize($filename));
+    fclose($handle);
+    echo "File content: $read_content";
+} else {
+    echo "Unable to open the file for reading.";
+}
+?&gt
+    `, output: `
+Content written to 'sample.txt' successfully.
+Content read from 'sample.txt':
+Hello! This is a sample content written to the file.
+  
+  
+` },
+ 
+
+};
+
+
+
+// Generic function to show programs
+function showCategoryPrograms(title, programs) {
+  const items = Object.keys(programs);
+  contentArea.innerHTML = `
+    <div class="heading-row">
+      <h2>${title}</h2>
+    </div>
+    <ul>
+      ${items.map(item => `<li><a class="program">${item}</a></li>`).join('')}
+    </ul>
+  `;
+  document.querySelectorAll(".program").forEach(link => {
+    link.addEventListener("click", e => {
+      const program = programs[e.target.textContent];
+      contentArea.innerHTML = `
+        <div class="heading-row">
+          <h2>${e.target.textContent}</h2>
+          <button id="back-btn">← Back</button>
+        </div>
+        <span class="code-label">Code:</span>
+        <pre>${program.code}</pre>
+        <span class="output-label">Output:</span>
+        <pre class="output">${program.output}</pre>
+      `;
+      document.getElementById("back-btn").addEventListener("click", () => {
+        showCategoryPrograms(title, programs);
+      });
+    });
+  });
+}
+
+// Sidebar button actions
+document.getElementById("basic-btn").addEventListener("click", e => { e.preventDefault(); showCategoryPrograms("Basic Arithmetic", basicPrograms); });
+document.getElementById("loop-btn").addEventListener("click", e => { e.preventDefault(); showCategoryPrograms("Loops & Patterns", loopPrograms); });
+document.getElementById("function-btn").addEventListener("click", e => { e.preventDefault(); showCategoryPrograms("Functions & Recursion", functionPrograms); });
+document.getElementById("string-btn").addEventListener("click", e => { e.preventDefault(); showCategoryPrograms("String Handling", stringPrograms); });
+document.getElementById("array-btn").addEventListener("click", e => { e.preventDefault(); showCategoryPrograms("Arrays", arrayPrograms); });
+document.getElementById("form-btn").addEventListener("click", e => { e.preventDefault(); showCategoryPrograms("Forms & Input", formPrograms); });
+document.getElementById("file-btn").addEventListener("click", e => { e.preventDefault(); showCategoryPrograms("File Handling", filePro); });
+
+</script>
+
+</body>
+</html>
